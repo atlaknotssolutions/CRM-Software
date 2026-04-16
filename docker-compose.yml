@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: hr-redis
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    container_name: hr-app
+    ports:
+      - "8001:8001"
+    environment:
+      - NODE_ENV=production
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - MONGO_URI=mongodb+srv://atlaknotssolutions_db_user:9BK4Gdx1Oir72WcV@cluster0.jahmgcl.mongodb.net/?appName=Cluster0
+      - JWT_SECRET=Adityajain
+      - EMAIL=adityajainghetal@gmail.com
+      - EMAIL_PASSWORD=uqow qrob zhfb eumq
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  redis_data:
