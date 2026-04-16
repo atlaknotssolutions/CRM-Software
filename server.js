@@ -11,6 +11,7 @@ const fileUpload = require("express-fileupload");
 const authRoutes = require("./routes/auth.js");
 dns.setServers(["8.8.8.8", "1.1.1.1", "0.0.0.0"]);
 
+
 const app = express();
 const PORT = process.env.PORT || 8001;
 morgan.token("body", (req) => JSON.stringify(req.body));
